@@ -2,7 +2,7 @@
 
 exec cmake -S bext -B build/bext_build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
-    "-DCMAKE_INSTALL_PREFIX=[pwd]/build/bext_output" \
+    "-DCMAKE_INSTALL_PREFIX=[pwd]/build/bext_install" \
     -DUSE_QT=ON \
     {-DTK_CONFIGURE_ARGS:STRING=--enable-aqua;--without-x} \
     -DBEXT_PLIEF_EXECUTABLE:FILEPATH= >@stdout 2>@stderr
@@ -17,7 +17,7 @@ exec env DISPLAY= cmake -S brlcad -B build/brlcad -G Ninja \
     -DBRLCAD_ENABLE_STRICT:BOOL=OFF \
     -DOPENSSL_ROOT_DIR:PATH=/opt/homebrew/opt/openssl@3 \
     -DCMAKE_DISABLE_FIND_PACKAGE_OpenCASCADE=ON \
-    "-DBRLCAD_EXT_DIR:PATH=[pwd]/build/bext_output" \
+    "-DBRLCAD_EXT_DIR:PATH=[pwd]/build/bext_install" \
     -DP_RPATH_EXECUTABLE:FILEPATH= >@stdout 2>@stderr
 
 exec env DISPLAY= cmake --build build/brlcad --parallel >@stdout 2>@stderr
