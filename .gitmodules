@@ -1,12 +1,16 @@
 [submodule "brlcad"]
 	path = brlcad
 	url = https://github.com/BRL-CAD/brlcad.git
+	shallow = true
 [submodule "bext"]
 	path = bext
 	url = https://github.com/BRL-CAD/bext.git
+	shallow = true
 [submodule "tklib"]
 	path = tklib
 	url = https://github.com/tcltk/tklib.git
+	shallow = true
 [submodule "tdk"]
 	path = tdk
 	url = https://github.com/ActiveState/tdk.git
+	shallow = true
