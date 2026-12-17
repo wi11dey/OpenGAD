@@ -1,0 +1,6 @@
+[submodule "brlcad"]
+	path = brlcad
+	url = https://github.com/BRL-CAD/brlcad.git
+[submodule "bext"]
+	path = bext
+	url = https://github.com/BRL-CAD/bext.git
