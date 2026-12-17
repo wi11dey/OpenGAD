@@ -11,6 +11,7 @@ exec cmake --build build/bext_build --parallel >@stdout 2>@stderr
 exec env DISPLAY= cmake -S brlcad -B build/brlcad -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DBRLCAD_ENABLE_QT=ON \
+    -DCMAKE_DISABLE_FIND_PACKAGE_OpenCASCADE=ON \
     "-DBRLCAD_EXT_DIR:PATH=[pwd]/build/bext_output" \
     -DP_RPATH_EXECUTABLE:FILEPATH= >@stdout 2>@stderr
 
