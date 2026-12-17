@@ -14,6 +14,7 @@ exec env DISPLAY= cmake -S brlcad -B build/brlcad -G Ninja \
     -DBRLCAD_ENABLE_QT=ON \
     -DBRLCAD_ENABLE_AQUA:BOOL=ON \
     -DBRLCAD_ENABLE_X11:BOOL=OFF \
+    -DBRLCAD_ENABLE_STRICT:BOOL=OFF \
     -DOPENSSL_ROOT_DIR:PATH=/opt/homebrew/opt/openssl@3 \
     -DCMAKE_DISABLE_FIND_PACKAGE_OpenCASCADE=ON \
     "-DBRLCAD_EXT_DIR:PATH=[pwd]/build/bext_output" \
