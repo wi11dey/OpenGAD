@@ -4,3 +4,9 @@
 [submodule "bext"]
 	path = bext
 	url = https://github.com/BRL-CAD/bext.git
+[submodule "tklib"]
+	path = tklib
+	url = https://github.com/tcltk/tklib.git
+[submodule "tdk"]
+	path = tdk
+	url = https://github.com/ActiveState/tdk.git
