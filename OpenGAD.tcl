@@ -56,6 +56,9 @@ ttk::panedwindow .split -orient horizontal
     grid rowconfigure .split.left 0 -weight 1
     grid propagate .split.left 0
 
+    .split.left.editor configure -font {Monoid 13}
+    .split.left.editor tag configure command -font {Monoid 13 bold}
+
     set file [open $script r]
     try {
 	.split.left.editor insert 1.0 [read $file]
