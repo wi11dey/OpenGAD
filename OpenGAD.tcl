@@ -19,6 +19,23 @@ if {[info commands ::ctext::tkcon_clearHighlightClasses] eq ""} {
 }
 source [file join [file dirname $script] brlcad src tclscripts tkcon.tcl]
 
+array set ::tkcon::OPT {
+    overrideexit 0
+    exec {}
+}
+array set ::tkcon::PRIV {
+    appname {}
+    apptype slave
+    namesp ::
+}
+array set ::tkcon::COLOR {
+    stderr #ff0000
+    stdout #0000ff
+    prompt #8f4433
+    proc #008800
+}
+::tkcon::MainInit
+
 wm title . "OpenGAD"
 wm geometry . 900x600
 wm protocol . WM_DELETE_WINDOW quit
