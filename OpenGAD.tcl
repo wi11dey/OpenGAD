@@ -47,7 +47,13 @@ pack [try {ttk::notebook .tabs} finally {
 pack [try {ttk::panedwindow .split -orient horizontal} finally {
     .split add [try {ttk::frame .split.left} finally {
 	grid \
-	    [ctext .split.left.editor -width 45 -undo 1 -wrap none -highlightthickness 0 -font {Monoid 12} -yscrollcommand {.split.left.scrollbar set}] \
+	    [ctext .split.left.editor \
+		 -width 45 \
+		 -undo 1 \
+		 -wrap none \
+		 -highlightthickness 0 \
+		 -font {Monoid 12} \
+		 -yscrollcommand {.split.left.scrollbar set}] \
 	    [ttk::scrollbar .split.left.scrollbar -orient vertical -command {.split.left.editor yview}] \
 	    .split.left.scrollbar -sticky nsew
 	grid columnconfigure .split.left 0 -weight 1
