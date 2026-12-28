@@ -2,15 +2,21 @@
 # Restart with BRL-CAD's tclsh -*- mode: tcl -*- \
     exec "$(dirname "$0")/build/brlcad/bin/tclsh" "$0" "$@"
 
+set script [file normalize [info script]]
+
 if {[info commands opendb] eq ""} {
     # Bootstrap into MGED
     unset -nocomplain ::env(DISPLAY)
-    exec ./build/brlcad/bin/mged --rcfile [file normalize [info script]] \
-        -c -a nu <@stdin >@stdout 2>@stderr
+    exec [file join [file dirname $script] build brlcad bin mged] --rcfile $script -c -a nu <@stdin >@stdout 2>@stderr
     exit
 }
 
 loadtk
+lappend auto_path [file join [file dirname $script] tklib modules ctext]
+package require ctext
+if {[info commands ::ctext::tkcon_clearHighlightClasses] eq ""} {
+    interp alias {} ::ctext::tkcon_clearHighlightClasses {} ::ctext::clearHighlightClasses
+}
 
 wm title . "OpenGAD"
 wm geometry . 900x600
