@@ -40,6 +40,8 @@ wm title . "OpenGAD"
 wm geometry . 900x600
 wm protocol . WM_DELETE_WINDOW quit
 
+ttk::style theme use clam
+
 pack [try {ttk::notebook .tabs} finally {
     .tabs add [ttk::frame .tabs.a] -text "thing1.asc"
     .tabs add [ttk::frame .tabs.b] -text "thing2.asc"
