@@ -68,9 +68,8 @@ ttk::panedwindow .split -orient horizontal
 pack .split -fill both -expand 1
 
 set faceplate 0
-
+focus .split.left.editor.t
 wm deiconify .
-focus .split.left.editor
 
 # e scene.c
 # ae 35 25
