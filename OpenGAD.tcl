@@ -47,29 +47,19 @@ wm geometry . 900x600
 wm protocol . WM_DELETE_WINDOW quit
 
 ttk::panedwindow .split -orient horizontal
-.split add [child ttk::frame .split.left {
+.split add [try {ttk::frame .split.left} finally {
     grid \
-	[ctext .split.left.editor -width 45 -undo 1 -wrap none -yscrollcommand {.split.left.scrollbar set}] \
+	[ctext .split.left.editor -width 45 -undo 1 -wrap none -highlightthickness 0 -font {Monoid 12} -yscrollcommand {.split.left.scrollbar set}] \
 	[ttk::scrollbar .split.left.scrollbar -orient vertical -command {.split.left.editor yview}] \
 	.split.left.scrollbar -sticky nsew
     grid columnconfigure .split.left 0 -weight 1
     grid rowconfigure .split.left 0 -weight 1
     grid propagate .split.left 0
 
-    .split.left.editor configure -font {Monoid 13}
-    .split.left.editor tag configure command -font {Monoid 13 bold}
-
-    set file [open $script r]
-    try {
-	.split.left.editor insert 1.0 [read $file]
-    } finally {
-	close $file
-    }
-    .split.left.editor edit reset
-
     ::tkcon::Highlight .split.left.editor tcl
+    .split.left.editor tag configure command -font {Monoid 12 bold}
 }] -weight 1
-.split add [child ttk::frame .split.right {
+.split add [try {ttk::frame .split.right} finally {
     attach -t 0 -n .split.right.view tkswrast
 
     pack .split.right.view -fill both -expand 1
