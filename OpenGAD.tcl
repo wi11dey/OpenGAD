@@ -40,28 +40,30 @@ wm title . "OpenGAD"
 wm geometry . 900x600
 wm protocol . WM_DELETE_WINDOW quit
 
-ttk::panedwindow .split -orient horizontal
-.split add [try {ttk::frame .split.left} finally {
-    grid \
-	[ctext .split.left.editor -width 45 -undo 1 -wrap none -highlightthickness 0 -font {Monoid 12} -yscrollcommand {.split.left.scrollbar set}] \
-	[ttk::scrollbar .split.left.scrollbar -orient vertical -command {.split.left.editor yview}] \
-	.split.left.scrollbar -sticky nsew
-    grid columnconfigure .split.left 0 -weight 1
-    grid rowconfigure .split.left 0 -weight 1
-    grid propagate .split.left 0
+pack [try {ttk::notebook .tabs} finally {
+    .tabs add [ttk::frame .tabs.a] -text "thing1.asc"
+    .tabs add [ttk::frame .tabs.b] -text "thing2.asc"
+}] -side top -fill x
+pack [try {ttk::panedwindow .split -orient horizontal} finally {
+    .split add [try {ttk::frame .split.left} finally {
+	grid \
+	    [ctext .split.left.editor -width 45 -undo 1 -wrap none -highlightthickness 0 -font {Monoid 12} -yscrollcommand {.split.left.scrollbar set}] \
+	    [ttk::scrollbar .split.left.scrollbar -orient vertical -command {.split.left.editor yview}] \
+	    .split.left.scrollbar -sticky nsew
+	grid columnconfigure .split.left 0 -weight 1
+	grid rowconfigure .split.left 0 -weight 1
+	grid propagate .split.left 0
 
-    ::tkcon::Highlight .split.left.editor tcl
-    .split.left.editor tag configure command -font {Monoid 12 bold}
-}] -weight 1
-.split add [try {ttk::frame .split.right} finally {
-    attach -t 0 -n .split.right.view tkswrast
+	::tkcon::Highlight .split.left.editor tcl
+	.split.left.editor tag configure command -font {Monoid 12 bold}
+    }] -weight 1
+    .split add [try {ttk::frame .split.right} finally {
+	attach -t 0 -n .split.right.view tkswrast
 
-    pack .split.right.view -fill both -expand 1
-    pack propagate .split.right 0
-}] -weight 1
-
-pack [ttk::frame .tabs -height 32] -side top -fill x
-pack .split -fill both -expand 1
+	pack .split.right.view -fill both -expand 1
+	pack propagate .split.right 0
+    }] -weight 1
+}] -fill both -expand 1
 
 bind .split.left.editor <<Modified>> {
     if {[.split.left.editor edit modified]} {
