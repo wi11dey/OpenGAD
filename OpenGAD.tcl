@@ -36,22 +36,48 @@ array set ::tkcon::COLOR {
 }
 ::tkcon::MainInit
 
+proc child {type path body} {
+    $type $path
+    uplevel 1 $body
+    return $path
+}
+
 wm title . "OpenGAD"
 wm geometry . 900x600
 wm protocol . WM_DELETE_WINDOW quit
 
 ttk::panedwindow .split -orient horizontal
-ttk::frame .split.left -width 220
-.split add .split.left
+.split add [child ttk::frame .split.left {
+    grid \
+	[ctext .split.left.editor -width 45 -undo 1 -wrap none -yscrollcommand {.split.left.scrollbar set}] \
+	[ttk::scrollbar .split.left.scrollbar -orient vertical -command {.split.left.editor yview}] \
+	.split.left.scrollbar -sticky nsew
+    grid columnconfigure .split.left 0 -weight 1
+    grid rowconfigure .split.left 0 -weight 1
+    grid propagate .split.left 0
 
-attach -t 0 -n .split.right tkswrast
+    set file [open $script r]
+    try {
+	.split.left.editor insert 1.0 [read $file]
+    } finally {
+	close $file
+    }
+    .split.left.editor edit reset
 
-.split add .split.right -weight 1
+    ::tkcon::Highlight .split.left.editor tcl
+}] -weight 1
+.split add [child ttk::frame .split.right {
+    attach -t 0 -n .split.right.view tkswrast
+
+    pack .split.right.view -fill both -expand 1
+    pack propagate .split.right 0
+}] -weight 1
 pack .split -fill both -expand 1
 
 set faceplate 0
 
 wm deiconify .
+focus .split.left.editor
 
 # e scene.c
 # ae 35 25
