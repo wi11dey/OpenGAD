@@ -17,6 +17,7 @@ package require ctext
 if {[info commands ::ctext::tkcon_clearHighlightClasses] eq ""} {
     interp alias {} ::ctext::tkcon_clearHighlightClasses {} ::ctext::clearHighlightClasses
 }
+source [file join [file dirname $script] brlcad src tclscripts tkcon.tcl]
 
 wm title . "OpenGAD"
 wm geometry . 900x600
