@@ -67,6 +67,13 @@ ttk::panedwindow .split -orient horizontal
 }] -weight 1
 pack .split -fill both -expand 1
 
+bind .split.left.editor <<Modified>> {
+    if {[.split.left.editor edit modified]} {
+        .split.left.editor edit modified 0
+        puts "Modified"
+    }
+}
+
 set faceplate 0
 focus .split.left.editor.t
 wm deiconify .
