@@ -36,12 +36,6 @@ array set ::tkcon::COLOR {
 }
 ::tkcon::MainInit
 
-proc child {type path body} {
-    $type $path
-    uplevel 1 $body
-    return $path
-}
-
 wm title . "OpenGAD"
 wm geometry . 900x600
 wm protocol . WM_DELETE_WINDOW quit
@@ -65,6 +59,8 @@ ttk::panedwindow .split -orient horizontal
     pack .split.right.view -fill both -expand 1
     pack propagate .split.right 0
 }] -weight 1
+
+pack [ttk::frame .tabs -height 32] -side top -fill x
 pack .split -fill both -expand 1
 
 bind .split.left.editor <<Modified>> {
